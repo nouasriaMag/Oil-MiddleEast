@@ -1,8 +1,8 @@
 # Saudi crude exports from satellite images
 
-This student project asks one question: can free satellite images show how much
-crude oil Saudi Arabia exports each month? It counts how often tankers are at the
-berths and compares that with official figures.
+This project of mine asks one simple question: can free satellite images show
+how much crude oil Saudi Arabia exports each month? It counts how often tankers
+are at the berths and compares with provided official figures
 
 **Answer: not with this method.** The detector finds ships at the Yanbu berths well.
 But counting them did not predict crude exports or the Brent price better than very
@@ -135,15 +135,6 @@ No image needs correcting, because the largest difference is 311, far below 1000
 - No ship was seen at `north_outer_3` in 2023 or 2024, so it is "unconfirmed".
 - The Sentinel-2 cloud mask sometimes labels a bright ship as cloud. The detector
   corrects many of these cases, but not all.
-
-## Credits
-
-The idea comes from
-[Oil Infrastructure Watch](https://github.com/BoraBora10/ie421-oil-infrastructure-watch)
-by Bora Koyuncuoglu and Chris Wu, a class project about oil berths in Rotterdam.
-It has no licence, so none of its code or data is used here.
-
-The `arzew/` folder holds an earlier experiment on the port of Arzew, Algeria.
 
 ## How AI was used
 
