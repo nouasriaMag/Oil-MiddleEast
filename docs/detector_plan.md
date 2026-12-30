@@ -9,7 +9,8 @@ The detector looks at one berth on one date and answers `occupied`, `empty` or
 ## Images used
 
 - The empty look is learned from 2023 and 2024 images only.
-- No 2025 image is opened until the test plan is committed.
+- The detector does not run on any 2025 image until the test plan is committed.
+  Before that, only the labelling tool opens 2025 images.
 - The image of 2024-02-08 is excluded because it was over-corrected.
 - Other images with flat, black water are kept, because ships are still easy to
   see in them.
