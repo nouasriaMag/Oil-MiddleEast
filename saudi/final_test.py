@@ -10,7 +10,7 @@ from saudi.brent import load_prices, run_brent_test
 from saudi.detector import CHANGE_LIMIT, CLOUD_LIMIT
 from saudi.monthly import monthly_activity, run_monthly_test
 from saudi.run_detector import ANSWERS, classify_images
-from saudi.scoring import score_detector
+from saudi.scoring import average_error, score_detector
 
 ANSWERS_2025 = Path("data/answers_2025.csv")
 RESULTS = Path("reports/results.json")
@@ -71,6 +71,12 @@ def draw_chart(results, activities):
     figure.savefig(CHART, dpi=80)
 
 
+def error_of_constant_average(truth):
+    """Find the error of always predicting the 2023-2024 average."""
+    average = truth[FIT_MONTHS].mean()
+    return average_error([average] * len(TEST_MONTHS), truth[TEST_MONTHS])
+
+
 def main():
     answers = pd.concat([pd.read_csv(ANSWERS), get_2025_answers()], ignore_index=True)
     yanbu = [name for name, berth in BERTHS.items() if berth["area"] == "yanbu"]
@@ -90,6 +96,11 @@ def main():
         table = activities[test].loc[TEST_MONTHS]
         results[test]["known_readings_2025"] = int(table["known"].sum())
         results[test]["unknown_readings_2025"] = int(table["unknown"].sum())
+    # Added after the 2025 results were seen, so it does not decide any pass or fail.
+    results["extra_check_not_in_plan"] = {
+        "constant_average_error_B": error_of_constant_average(truths["B"]),
+        "constant_average_error_C": error_of_constant_average(truths["C"]),
+    }
     RESULTS.write_text(json.dumps(results, indent=2) + "\n")
     draw_chart(results, activities)
     for test in "ABCD":

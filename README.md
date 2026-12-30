@@ -1,19 +1,41 @@
 # Saudi crude exports from satellite images
 
 This student project asks one question: can free satellite images show how much
-crude oil Saudi Arabia exports each month? The plan is to count how often tankers
-are at the berths and compare that with official figures.
+crude oil Saudi Arabia exports each month? It counts how often tankers are at the
+berths and compares that with official figures.
 
-**Status: in progress.** Data collection and berth zones are done for Yanbu.
-A ship detector is written, but its accuracy has not been measured yet, so there
-are no export estimates or results.
+**Answer: not with this method.** The detector finds ships at the Yanbu berths well.
+But counting them did not predict crude exports or the Brent price better than very
+simple guesses.
+
+## Results
+
+All tests ran once on 2025. The pass marks were written before that, in
+[docs/test_plan.md](docs/test_plan.md).
+
+| Test | Result | Main numbers |
+|---|---|---|
+| A. Ship detector | **Pass** | Precision 92% (24 of 26, 95% interval 76 to 98%). Recall 89% (24 of 27, 72 to 96%), with unknown ships counted as missed. The pass mark was 80%. |
+| B. Tanker calls | **Pass, but weak** | Average error 11.0 calls a month. "Same as last month": 12.5. |
+| C. Crude exports | **Fail** | Average error 386 thousand barrels a day. "Same as last month": 312. |
+| D. Brent forecast | **Fail** | Average error 4.76 dollars. "No change": 4.57. |
+
+B is weak because always guessing the 2023-2024 average gives an error of 11.1 calls,
+almost the same as the model. This extra check was added after the results were seen.
+For B, C and D the 95% interval of the difference includes zero, so none of these
+differences is certain.
+
+The full report is in `reports/report.html`, and all numbers are in
+`reports/results.json`.
+
+![Berth activity and 2025 predictions](reports/final_test.png)
 
 ## Scope
 
-- Ports: Yanbu, including the Al Muajjiz terminal to its south. Ras Tanura and
-  Juaymah come later, only if Yanbu works.
+- Port: Yanbu only, including the Al Muajjiz terminal to its south.
 - Period: 2023-01-01 to 2025-12-31. The code rejects any other date.
-- The output is monthly totals only. The project does not track ships live,
+- Results are monthly. The answers for single berths and past dates are also stored in
+  `data/`, so that the results can be checked. The project does not track ships live,
   identify them or show where they are now.
 
 ## Data
@@ -47,9 +69,12 @@ You need Python 3.12 or newer. Run everything from the main folder.
 | `python -m saudi.empty_look` | Learns and draws how each berth looks when empty |
 | `python -m saudi.run_detector` | Runs the detector on 2023 and 2024 images |
 | `python -m saudi.label` | Opens the tool for labelling 200 images by hand |
-| `python -m unittest` | Runs the tests |
+| `python -m saudi.tune` | Compares detector settings on the 2023-2024 labels |
+| `python -m saudi.final_test` | Runs the four final tests |
+| `python -m saudi.report` | Writes the HTML report |
+| `python -m unittest` | Runs the unit tests |
 
-## Method so far
+## Method
 
 1. Read only the small area around each port. Skip an image only if more than
    95% of that area is cloudy or missing. The image of 2024-02-08 is excluded
@@ -60,6 +85,13 @@ You need Python 3.12 or newer. Run everything from the main folder.
    checked on 2023 and 2024 images alone, and no zone was moved.
 3. Write down what each berth loads, with a source. If no source links a
    terminal to a jetty, the cargo is "unknown".
+4. Learn how each berth looks when it is empty, from 2023 and 2024 images.
+5. Compare each image with that empty look. A ship-sized change means "occupied". If
+   less than 95% of the berth is visible, the answer is usually "unknown". The details
+   are in `docs/detector_plan.md`.
+6. Tune two settings on 100 labels from 2023-2024, then freeze them.
+7. Calculate activity: the share of readings in a month that had a ship.
+8. Fit a straight line on 2023-2024 and predict 2025.
 
 ## Brightness offset check
 
@@ -88,13 +120,18 @@ No image needs correcting, because the largest difference is 311, far below 1000
 
 ## Known limitations
 
+- There are only 12 test months (11 for Brent) and one port area.
+- JODI covers all Saudi ports, but this project covers only Yanbu.
+- All JODI values used here are marked "data not assessed" by JODI.
+- One person made the labels.
 - An image shows that a ship is present, not what it loads or how much.
 - There is an image about every five days, so short visits can be missed.
 - Aramco's documents name the terminals but give no berth coordinates. Three
   jetties were matched to them by the number and layout of their berths.
 - The crude berths in the north can also load fuel oil.
 - No ship was seen at `north_outer_3` in 2023 or 2024, so it is "unconfirmed".
-- The Sentinel-2 cloud mask sometimes labels a bright ship as cloud.
+- The Sentinel-2 cloud mask sometimes labels a bright ship as cloud. The detector
+  corrects many of these cases, but not all.
 
 ## Credits
 
@@ -107,5 +144,7 @@ The `arzew/` folder holds an earlier experiment on the port of Arzew, Algeria.
 
 ## How AI was used
 
-Claude Code wrote most of the code and this README, proposed the berth zones and
-searched for sources. The author set the scope and rules and reviewed the zones.
+Claude Code wrote most of the code, the report and this README. It also proposed the
+berth zones and the detector design, and searched for sources. The author set the scope
+and rules, reviewed the zones and the empty berths, approved the detector plan, changed
+some of the code and labelled the 200 images by hand.
