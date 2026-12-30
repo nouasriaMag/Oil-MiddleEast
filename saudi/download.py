@@ -11,7 +11,7 @@ from saudi.dates import check_date
 from saudi.images import PORTS, find_images, read_crop
 
 BANDS = ["red", "green", "blue", "nir", "scl"]
-CLOUD_CLASSES = [3, 8, 9, 10] 
+CLOUD_CLASSES = [3, 8, 9, 10]  # shadow, medium cloud, high cloud, thin cirrus
 MAX_HIDDEN = 0.95
 EMPTY_BAND = 0.99
 EXCLUDED_DATES = ["2024-02-08"]  # over-corrected: the sea has the lowest value everywhere
