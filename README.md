@@ -1,8 +1,8 @@
 # Saudi crude exports from satellite images
 
-Can free satellite images of oil berths estimate how much crude Saudi Arabia
-exports each month? This student project counts how often tankers are at the
-berths and compares the result with official figures.
+This student project asks one question: can free satellite images show how much
+crude oil Saudi Arabia exports each month? The plan is to count how often tankers
+are at the berths and compare that with official figures.
 
 **Status: in progress.** Data collection and berth zones are done for Yanbu.
 There is no ship detector yet, so there are no export estimates or results.
@@ -12,8 +12,8 @@ There is no ship detector yet, so there are no export estimates or results.
 - Ports: Yanbu, including the Al Muajjiz terminal to its south. Ras Tanura and
   Juaymah come later, only if Yanbu works.
 - Period: 2023-01-01 to 2025-12-31. The code rejects any other date.
-- Published estimates are monthly totals. There is no live tracking, no ship
-  identification and no current positions.
+- The output is monthly totals only. The project does not track ships live,
+  identify them or show where they are now.
 
 ## Data
 
@@ -24,8 +24,8 @@ There is no ship detector yet, so there are no export estimates or results.
 | [JODI Oil](https://www.jodidata.org) | Official monthly crude exports |
 | [FRED DCOILBRENTEU](https://fred.stlouisfed.org/series/DCOILBRENTEU) | Brent price |
 
-Contains modified Copernicus Sentinel data 2023-2025. Images and tables are
-downloaded by the code. This repository stores only small example figures.
+Contains modified Copernicus Sentinel data 2023-2025. The code downloads the
+images and tables. This repository stores only small example figures.
 
 ## How to run
 
@@ -47,12 +47,12 @@ Run everything from the main folder.
 
 ## Method so far
 
-1. Read only the small area around each port from every Sentinel-2 image.
-   Skip a crop only if more than 95% of it is cloudy or missing.
-2. Draw a zone around each berth in `config/yanbu.json`, using 2023 and 2024
-   images only. 2025 is kept for one final test.
-3. Record what each berth loads, with a source. If no source ties a terminal
-   to a jetty, the cargo is "unknown".
+1. Read only the small area around each port. Skip an image only if more than
+   95% of that area is cloudy or missing.
+2. Draw a zone around each berth, using 2023 and 2024 images only. 2025 is kept
+   for one final test. The zones are in `config/yanbu.json`.
+3. Write down what each berth loads, with a source. If no source links a
+   terminal to a jetty, the cargo is "unknown".
 
 ## Known limitations
 

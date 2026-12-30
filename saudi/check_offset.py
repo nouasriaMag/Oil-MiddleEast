@@ -3,39 +3,61 @@ import numpy as np
 import pandas as pd
 import rasterio
 
-BANDS = ["red", "green", "blue", "nir"]
-WATER = {"yanbu": (slice(600, 725), slice(0, 300)),  # open sea: rows, columns
-         "muajjiz": (slice(325, 445), slice(0, 100))}
+OPEN_SEA = {  # area: rows, columns
+    "yanbu": (slice(600, 725), slice(0, 300)),
+    "muajjiz": (slice(325, 445), slice(0, 100)),
+}
 
 
-def water_level(area, date):
-    """Darkest 1% of the open sea. A median would be fooled by clouds."""
-    with rasterio.open(f"data/images/{area}/{date}.tif") as src:
-        pixels = src.read([1, 2, 3, 4]).astype(float)
-    return np.percentile(pixels[:, *WATER[area]], 1, axis=(1, 2))
+def water_brightness(area, date):
+    """Measure how bright the open sea is in red, green, blue and near infrared."""
+    rows, columns = OPEN_SEA[area]
+    with rasterio.open(f"data/images/{area}/{date}.tif") as file:
+        bands = file.read([1, 2, 3, 4]).astype(float)
+    # The darkest 1% is used because clouds would raise the average.
+    return np.percentile(bands[:, rows, columns], 1, axis=(1, 2))
+
+
+def nearest_dates(images, date):
+    """Find the four images taken closest to a date."""
+    days_apart = (pd.to_datetime(images["date"]) - pd.Timestamp(date)).abs()
+    nearest = days_apart.sort_values().index[:4]
+    return images.loc[nearest, "date"]
 
 
 def needs_correction(difference):
-    """A missing offset adds 1000 to every band, so 500 is halfway."""
+    """Say whether every band is too bright by about 1000."""
+    # A missing offset adds 1000 to every band, so 500 is halfway.
     return bool(np.min(difference) > 500)
 
 
-def compare(area, neighbours=4):
-    """Water brightness of each flagged image minus its nearest unflagged clear dates."""
-    log = pd.read_csv(f"data/images_{area}.csv").query("status == 'saved'")
-    days = pd.to_datetime(log["date"])
-    clear = log[log["offset_applied"] & (log["cloud"] < 0.1)]
-    rows = []
-    for index, image in log[~log["offset_applied"].astype(bool)].iterrows():
-        gap = (days[clear.index] - days[index]).abs().sort_values()
-        near = clear.loc[gap.index[:neighbours], "date"]
-        difference = (water_level(area, image["date"])
-                      - np.median([water_level(area, d) for d in near], axis=0))
-        rows.append({"area": area, "date": image["date"], "cloud": image["cloud"],
-                     **dict(zip(BANDS, difference.round())),
-                     "correct": needs_correction(difference)})
-    return pd.DataFrame(rows)
+def check_area(area):
+    """Compare the water in each flagged image with the nearest normal images."""
+    log = pd.read_csv(f"data/images_{area}.csv")
+    saved = log[log["status"] == "saved"]
+    flagged = saved[~saved["offset_applied"]]
+    normal = saved[saved["offset_applied"] & (saved["cloud"] < 0.1)]
+
+    results = []
+    for _, image in flagged.iterrows():
+        nearby_brightness = [water_brightness(area, date)
+                             for date in nearest_dates(normal, image["date"])]
+        usual_brightness = np.median(nearby_brightness, axis=0)
+        difference = water_brightness(area, image["date"]) - usual_brightness
+        red, green, blue, nir = difference.round()
+        results.append({
+            "area": area,
+            "date": image["date"],
+            "cloud": image["cloud"],
+            "red": red,
+            "green": green,
+            "blue": blue,
+            "nir": nir,
+            "correct": needs_correction(difference),
+        })
+    return pd.DataFrame(results)
 
 
 if __name__ == "__main__":
-    print(pd.concat([compare("yanbu"), compare("muajjiz")]).to_string(index=False))
+    both_areas = pd.concat([check_area("yanbu"), check_area("muajjiz")])
+    print(both_areas.to_string(index=False))

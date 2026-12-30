@@ -10,9 +10,9 @@ class TestDates(unittest.TestCase):
         self.assertEqual(check_date("2025-12-31"), date(2025, 12, 31))
 
     def test_dates_outside_the_period_are_rejected(self):
-        for text in ["2022-12-31", "2026-01-01"]:
+        for date_text in ["2022-12-31", "2026-01-01"]:
             with self.assertRaises(ValueError):
-                check_date(text)
+                check_date(date_text)
 
 
 if __name__ == "__main__":

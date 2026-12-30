@@ -8,70 +8,111 @@ import pandas as pd
 import rasterio
 
 from saudi.dates import check_date
-from saudi.images import PORTS, read_crop, search
+from saudi.images import PORTS, find_images, read_crop
 
-BANDS = ["red", "green", "blue", "nir", "scl"]
+BANDS = ["red", "green", "blue", "nir", "scl"]  # scl labels each pixel: cloud, water...
 CLOUD_CLASSES = [3, 8, 9, 10]  # shadow, medium cloud, high cloud, thin cirrus
-MAX_BAD = 0.95  # skip only hopeless crops; each berth zone is checked later
+MAX_HIDDEN = 0.95  # skip only hopeless crops, because each berth is checked later
 
 
-def one_per_date(items):
-    """Two images on one date show the same ships: keep the fuller one."""
-    best = {}
-    for item in items:
-        day = str(check_date(item.datetime.strftime("%Y-%m-%d")))
-        missing = item.properties.get("s2:nodata_pixel_percentage", 100)
-        if day not in best or missing < best[day][0]:
-            best[day] = (missing, item)
-    return {day: item for day, (_, item) in sorted(best.items())}
+def missing_percent(image):
+    return image.properties["s2:nodata_pixel_percentage"]
 
 
-def save(path, layers, crs, transform):
-    partial = path.with_suffix(".part")
-    with rasterio.open(partial, "w", driver="GTiff", count=len(layers), dtype="uint16",
-                       height=layers[0].shape[0], width=layers[0].shape[1], crs=crs,
-                       transform=transform, compress="deflate", predictor=2) as dst:
-        dst.write(np.stack(layers).astype("uint16"))
-        dst.descriptions = BANDS
-    partial.rename(path)
+def keep_one_per_date(images):
+    """Keep the fullest image of each date, because all of them show the same ships."""
+    chosen = {}
+    for image in images:
+        day = image.datetime.strftime("%Y-%m-%d")
+        check_date(day)
+        if day not in chosen or missing_percent(image) < missing_percent(chosen[day]):
+            chosen[day] = image
+    return chosen
 
 
-def download(port, day, item):
+def read_band(image, band, bbox, shape=None):
+    return read_crop(image.assets[band].href, bbox, shape)
+
+
+def measure_hidden(red, scl):
+    """Return the cloudy share and the missing share of a crop."""
+    cloud_share = np.isin(scl, CLOUD_CLASSES).mean()
+    missing_share = (red == 0).mean()
+    return round(float(cloud_share), 3), round(float(missing_share), 3)
+
+
+def save_crop(path, bands, crs, transform):
+    height, width = bands[0].shape
+    # Rename only when finished, so a stopped download never looks complete.
+    unfinished = path.with_suffix(".part")
+    with rasterio.open(unfinished, "w", driver="GTiff", count=len(bands), dtype="uint16",
+                       height=height, width=width, crs=crs, transform=transform,
+                       compress="deflate", predictor=2) as file:
+        file.write(np.stack(bands).astype("uint16"))
+        file.descriptions = BANDS
+    unfinished.rename(path)
+
+
+def download_crop(image, bbox, path):
+    """Save one crop unless it is hopeless, and return its status and hidden shares."""
+    if path.exists():
+        with rasterio.open(path) as file:
+            red = file.read(1)
+            scl = file.read(5)
+        cloud_share, missing_share = measure_hidden(red, scl)
+        return "saved", cloud_share, missing_share
+
+    red, crs, transform = read_band(image, "red", bbox)
+    # scl has larger pixels than the other bands, so it is resized to match red.
+    scl, _, _ = read_band(image, "scl", bbox, red.shape)
+    cloud_share, missing_share = measure_hidden(red, scl)
+    if cloud_share + missing_share > MAX_HIDDEN:
+        return "skipped", cloud_share, missing_share
+
+    green, _, _ = read_band(image, "green", bbox, red.shape)
+    blue, _, _ = read_band(image, "blue", bbox, red.shape)
+    nir, _, _ = read_band(image, "nir", bbox, red.shape)
+    save_crop(path, [red, green, blue, nir, scl], crs, transform)
+    return "saved", cloud_share, missing_share
+
+
+def process_image(port, day, image):
+    """Download one image and return its line for the log."""
     path = Path("data/images") / port / f"{day}.tif"
-    bbox = PORTS[port]["bbox"]
-    row = {"date": day, "item": item.id,
-           "baseline": item.properties.get("s2:processing_baseline"),
-           "offset_applied": item.properties.get("earthsearch:boa_offset_applied")}
+    # One failed download must not stop the others.
     try:
-        if path.exists():
-            with rasterio.open(path) as src:
-                red, scl = src.read(1), src.read(5)
-        else:
-            red, crs, transform = read_crop(item.assets["red"].href, bbox)
-            scl = read_crop(item.assets["scl"].href, bbox, red.shape)[0]
-        row["cloud"] = round(float(np.isin(scl, CLOUD_CLASSES).mean()), 3)
-        row["missing"] = round(float((red == 0).mean()), 3)
-        if row["cloud"] + row["missing"] > MAX_BAD:
-            return row | {"status": "skipped"}
-        if not path.exists():
-            others = [read_crop(item.assets[b].href, bbox, red.shape)[0] for b in BANDS[1:4]]
-            save(path, [red, *others, scl], crs, transform)
-        return row | {"status": "saved"}
+        status, cloud_share, missing_share = download_crop(image, PORTS[port]["bbox"], path)
     except Exception as error:
-        return row | {"status": f"failed: {error}"}
+        status, cloud_share, missing_share = f"failed: {error}", None, None
+    return {
+        "date": day,
+        "item": image.id,
+        "baseline": image.properties["s2:processing_baseline"],
+        "offset_applied": image.properties["earthsearch:boa_offset_applied"],
+        "cloud": cloud_share,
+        "missing": missing_share,
+        "status": status,
+    }
+
+
+def print_summary(log):
+    short_status = log["status"].str.split(":").str[0]
+    print(short_status.value_counts().to_dict())
+    saved_months = log.loc[log["status"] == "saved", "date"].str[:7]
+    saved_per_month = saved_months.value_counts()
+    print("saved per month: min", saved_per_month.min(), "over", len(saved_per_month), "months")
 
 
 def main(port):
-    (Path("data/images") / port).mkdir(parents=True, exist_ok=True)
-    images = one_per_date(search(port))
+    folder = Path("data/images") / port
+    folder.mkdir(parents=True, exist_ok=True)
+    images = keep_one_per_date(find_images(port))
     with ThreadPoolExecutor(24) as pool:
-        rows = list(pool.map(lambda pair: download(port, *pair), images.items()))
-    log = pd.DataFrame(rows)
+        downloads = [pool.submit(process_image, port, day, image)
+                     for day, image in images.items()]
+    log = pd.DataFrame([download.result() for download in downloads])
     log.to_csv(f"data/images_{port}.csv", index=False)
-    saved = log[log["status"] == "saved"]
-    print(log["status"].str.split(":").str[0].value_counts().to_dict())
-    print("saved per month: min", saved.groupby(saved["date"].str[:7]).size().min(),
-          "over", saved["date"].str[:7].nunique(), "months")
+    print_summary(log)
     if log["status"].str.startswith("failed").any():
         sys.exit("Some downloads failed: run this command again")
 
