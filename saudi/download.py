@@ -10,10 +10,10 @@ import rasterio
 from saudi.dates import check_date
 from saudi.images import PORTS, find_images, read_crop
 
-BANDS = ["red", "green", "blue", "nir", "scl"]  # scl labels each pixel: cloud, water...
-CLOUD_CLASSES = [3, 8, 9, 10]  # shadow, medium cloud, high cloud, thin cirrus
-MAX_HIDDEN = 0.95  # skip only hopeless crops, because each berth is checked later
-
+BANDS = ["red", "green", "blue", "nir", "scl"]
+CLOUD_CLASSES = [3, 8, 9, 10] 
+MAX_HIDDEN = 0.95
+EMPTY_BAND = 0.99
 
 def missing_percent(image):
     return image.properties["s2:nodata_pixel_percentage"]
@@ -34,16 +34,20 @@ def read_band(image, band, bbox, shape=None):
     return read_crop(image.assets[band].href, bbox, shape)
 
 
-def measure_hidden(red, scl):
+def measure_hidden(colors, scl):
     """Return the cloudy share and the missing share of a crop."""
     cloud_share = np.isin(scl, CLOUD_CLASSES).mean()
-    missing_share = (red == 0).mean()
+    colors = np.stack(colors)
+    missing_share = (colors == 0).all(axis=0).mean()
+    zeros_per_band = (colors == 0).mean(axis=(1, 2))
+    if zeros_per_band.max() > EMPTY_BAND:
+        missing_share = 1.0
+
     return round(float(cloud_share), 3), round(float(missing_share), 3)
 
 
 def save_crop(path, bands, crs, transform):
     height, width = bands[0].shape
-    # Rename only when finished, so a stopped download never looks complete.
     unfinished = path.with_suffix(".part")
     with rasterio.open(unfinished, "w", driver="GTiff", count=len(bands), dtype="uint16",
                        height=height, width=width, crs=crs, transform=transform,
@@ -55,31 +59,29 @@ def save_crop(path, bands, crs, transform):
 
 def download_crop(image, bbox, path):
     """Save one crop unless it is hopeless, and return its status and hidden shares."""
-    if path.exists():
+    already_saved = path.exists()
+    if already_saved:
         with rasterio.open(path) as file:
-            red = file.read(1)
-            scl = file.read(5)
-        cloud_share, missing_share = measure_hidden(red, scl)
-        return "saved", cloud_share, missing_share
+            red, green, blue, nir, scl = file.read()
+    else:
+        red, crs, transform = read_band(image, "red", bbox)
+        green, _, _ = read_band(image, "green", bbox, red.shape)
+        blue, _, _ = read_band(image, "blue", bbox, red.shape)
+        nir, _, _ = read_band(image, "nir", bbox, red.shape)
+        scl, _, _ = read_band(image, "scl", bbox, red.shape)
 
-    red, crs, transform = read_band(image, "red", bbox)
-    # scl has larger pixels than the other bands, so it is resized to match red.
-    scl, _, _ = read_band(image, "scl", bbox, red.shape)
-    cloud_share, missing_share = measure_hidden(red, scl)
+    cloud_share, missing_share = measure_hidden([red, green, blue, nir], scl)
     if cloud_share + missing_share > MAX_HIDDEN:
         return "skipped", cloud_share, missing_share
 
-    green, _, _ = read_band(image, "green", bbox, red.shape)
-    blue, _, _ = read_band(image, "blue", bbox, red.shape)
-    nir, _, _ = read_band(image, "nir", bbox, red.shape)
-    save_crop(path, [red, green, blue, nir, scl], crs, transform)
+    if not already_saved:
+        save_crop(path, [red, green, blue, nir, scl], crs, transform)
     return "saved", cloud_share, missing_share
 
 
 def process_image(port, day, image):
     """Download one image and return its line for the log."""
     path = Path("data/images") / port / f"{day}.tif"
-    # One failed download must not stop the others.
     try:
         status, cloud_share, missing_share = download_crop(image, PORTS[port]["bbox"], path)
     except Exception as error:
