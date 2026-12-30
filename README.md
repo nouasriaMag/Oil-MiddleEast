@@ -144,7 +144,9 @@ The `arzew/` folder holds an earlier experiment on the port of Arzew, Algeria.
 
 ## How AI was used
 
+The author set the question, the scope and the rules, wrote and reviewed some of the
+code, checked the berth zones and the empty berths, approved the detector plan, and
+labelled the 200 images by hand.
+
 Claude Code wrote most of the code, the report and this README. It also proposed the
-berth zones and the detector design, and searched for sources. The author set the scope
-and rules, reviewed the zones and the empty berths, approved the detector plan, changed
-some of the code and labelled the 200 images by hand.
+berth zones and the detector design, and searched for sources.
