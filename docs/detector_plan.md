@@ -36,8 +36,8 @@ The detector looks at one berth on one date and answers `occupied`, `empty` or
 5. Measure the length and width of the patch along the berth. This says whether
    it has the size of a ship.
 6. Decide whether the berth can be seen. It can if at least 95% of the zone is
-   visible. It also can if the patch has the size of a ship and less than the cloud limit (first 10%, 20% after tuning) of
-   the water around the berth is cloudy.
+   visible. It also can if the patch has the size of a ship and the share of cloudy
+   water around the berth is below the cloud limit.
 7. Answer `unknown` if the berth cannot be seen, `occupied` if it can and there is
    a ship-sized patch, and `empty` if it can and there is none.
 
@@ -81,8 +81,8 @@ along the berth.
 count. Most glare streaks also have the wrong size.
 
 **Bright ships labelled as cloud.** The cloud mask is ignored for a patch that has
-the size of a ship, if less than 10% of the surrounding water is cloudy. This is
-an exception to the 95% rule. Without it, ships would become unknown more often
+the size of a ship, if the surrounding water is clearer than the cloud limit. This
+is an exception to the 95% rule. Without it, ships would become unknown more often
 than empty berths, and activity would look too low.
 
 The author checked 16 such cases by eye. At a 50% limit all 16 would be called
