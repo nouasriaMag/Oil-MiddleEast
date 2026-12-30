@@ -150,3 +150,8 @@ the 200 images by hand.
 Claude Code wrote most of the code and the report. It also proposed the berth zones and
 the detector design, searched for sources, and wrote the first draft of this README,
 which I then edited in my own words.
+
+# Video
+
+https://github.com/user-attachments/assets/49caecd9-7f65-4096-916b-01a66234a139
+
