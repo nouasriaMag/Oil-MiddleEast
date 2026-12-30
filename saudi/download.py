@@ -8,7 +8,7 @@ import pandas as pd
 import rasterio
 
 from saudi.dates import check_date
-from saudi.images import PORTS, read_crop, search
+from saudi.images import PORTS, find_images, read_crop
 
 BANDS = ["red", "green", "blue", "nir", "scl"]
 CLOUD_CLASSES = [3, 8, 9, 10]  # shadow, medium cloud, high cloud, thin cirrus
@@ -63,7 +63,7 @@ def download(port, day, item):
 
 def main(port):
     (Path("data/images") / port).mkdir(parents=True, exist_ok=True)
-    images = one_per_date(search(port))
+    images = one_per_date(find_images(port))
     with ThreadPoolExecutor(24) as pool:
         rows = list(pool.map(lambda pair: download(port, *pair), images.items()))
     log = pd.DataFrame(rows)

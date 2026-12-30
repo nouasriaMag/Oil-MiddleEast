@@ -13,23 +13,34 @@ from saudi.dates import END, START
 
 EARTH_SEARCH = "https://earth-search.aws.element84.com/v1"
 PORTS = json.loads(Path("config/ports.json").read_text())
-os.environ.update(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR",
-                  GDAL_INGESTED_BYTES_AT_OPEN="32768",
-                  GDAL_HTTP_MERGE_CONSECUTIVE_RANGES="YES", GDAL_HTTP_TIMEOUT="60", GDAL_HTTP_MAX_RETRY="3")
+
+# These settings make it faster to read a small part of a large online image.
+os.environ["GDAL_DISABLE_READDIR_ON_OPEN"] = "EMPTY_DIR"
+os.environ["GDAL_INGESTED_BYTES_AT_OPEN"] = "32768"
+os.environ["GDAL_HTTP_MERGE_CONSECUTIVE_RANGES"] = "YES"
+os.environ["GDAL_HTTP_TIMEOUT"] = "60"
+os.environ["GDAL_HTTP_MAX_RETRY"] = "3"
 
 
-def search(port):
-    settings = PORTS[port]
-    found = Client.open(EARTH_SEARCH).search(
-        collections=["sentinel-2-l2a"], bbox=settings["bbox"],
+def find_images(port):
+    """List a port's images in the study period, oldest first."""
+    catalog = Client.open(EARTH_SEARCH)
+    results = catalog.search(
+        collections=["sentinel-2-l2a"],
+        bbox=PORTS[port]["bbox"],
         datetime=f"{START}T00:00:00Z/{END}T23:59:59Z",
-        query={"grid:code": {"eq": settings["tile"]}}, limit=100)
-    return sorted(found.items(), key=lambda item: item.datetime)
+        query={"grid:code": {"eq": PORTS[port]["tile"]}},
+        limit=100,
+    )
+    return sorted(results.items(), key=lambda image: image.datetime)
 
 
 def read_crop(url, bbox, shape=None):
-    with rasterio.open(url) as src:
-        bounds = transform_bounds("EPSG:4326", src.crs, *bbox)
-        window = from_bounds(*bounds, src.transform).round_offsets().round_lengths()
-        pixels = src.read(1, window=window, out_shape=shape, resampling=Resampling.nearest)
-        return pixels, src.crs, src.window_transform(window)
+    """Read one band inside bbox, resized to shape if one is given."""
+    with rasterio.open(url) as band:
+        # The bbox is in degrees, but the image is measured in metres.
+        bounds = transform_bounds("EPSG:4326", band.crs, *bbox)
+        window = from_bounds(*bounds, band.transform)
+        window = window.round_offsets().round_lengths()
+        pixels = band.read(1, window=window, out_shape=shape, resampling=Resampling.nearest)
+        return pixels, band.crs, band.window_transform(window)

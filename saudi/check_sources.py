@@ -18,7 +18,7 @@ def describe(table, value):
 
 
 def check_images():
-    items = images.search("yanbu")
+    items = images.find_images("yanbu")
     table = pd.DataFrame({
         "month": [i.datetime.strftime("%Y-%m") for i in items],
         "date": [i.datetime.strftime("%Y-%m-%d") for i in items],
