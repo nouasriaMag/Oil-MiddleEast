@@ -1,7 +1,8 @@
 # Ship detector plan
 
 **Status: approved and built. The author checked the picture of the 15 empty
-berths and found no ships. Next: the author labels 200 images.**
+berths and found no ships. The author labelled 200 images, and the
+settings are frozen.**
 
 The detector looks at one berth on one date and answers `occupied`, `empty` or
 `unknown`. It compares the berth with how that same berth looks when it is empty.
@@ -35,7 +36,7 @@ The detector looks at one berth on one date and answers `occupied`, `empty` or
 5. Measure the length and width of the patch along the berth. This says whether
    it has the size of a ship.
 6. Decide whether the berth can be seen. It can if at least 95% of the zone is
-   visible. It also can if the patch has the size of a ship and less than 10% of
+   visible. It also can if the patch has the size of a ship and less than the cloud limit (first 10%, 20% after tuning) of
    the water around the berth is cloudy.
 7. Answer `unknown` if the berth cannot be seen, `occupied` if it can and there is
    a ship-sized patch, and `empty` if it can and there is none.
@@ -52,7 +53,10 @@ to tune more. Both are frozen before 2025.
 | Tuned setting | Start | Values to compare |
 |---|---|---|
 | Cloud limit around the berth | 10% | 10, 20, 30 and 50% |
-| Change limit | 5 times the noise | To be listed in the test plan |
+| Change limit | 5 times the noise | 3, 4, 5, 6 and 7 times the noise |
+
+The tuning rule in `docs/test_plan.md` chose a cloud limit of 20% and a change limit
+of 6. All results are in `data/tuning.csv`.
 
 | Fixed setting | Value | Reason |
 |---|---|---|

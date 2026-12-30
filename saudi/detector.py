@@ -6,9 +6,9 @@ from saudi.berths import berth_masks, distances_along_and_across, METERS_PER_PIX
 from saudi.download import CLOUD_CLASSES
 from saudi.empty_look import cloud_share, subtract_water, typical_spread
 
-# These two settings are tuned on the 2023 and 2024 labels. The others are fixed.
-CLOUD_LIMIT = 0.10
-CHANGE_LIMIT = 5
+# These two settings were tuned on the 2023 and 2024 labels, then frozen before the 2025 test.
+CLOUD_LIMIT = 0.20
+CHANGE_LIMIT = 6
 
 VISIBLE_SHARE = 0.95
 WIDEST_SHIP_M = 125
