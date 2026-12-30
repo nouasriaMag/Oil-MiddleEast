@@ -1,0 +1,374 @@
+{
+  "settings": {
+    "cloud_limit": 0.2,
+    "change_limit": 6
+  },
+  "A": {
+    "precision": {
+      "successes": 24,
+      "total": 26,
+      "share": 0.9230769230769231,
+      "interval": [
+        0.7585805251948495,
+        0.9786453608166245
+      ]
+    },
+    "recall_strict": {
+      "successes": 24,
+      "total": 27,
+      "share": 0.8888888888888888,
+      "interval": [
+        0.7194181745602705,
+        0.9614803521050128
+      ]
+    },
+    "recall_without_unknowns": {
+      "successes": 24,
+      "total": 25,
+      "share": 0.96,
+      "interval": [
+        0.8045552759497747,
+        0.9929039496133009
+      ]
+    },
+    "ships_unknown": {
+      "successes": 2,
+      "total": 27,
+      "share": 0.07407407407407407,
+      "interval": [
+        0.020554221697383537,
+        0.2336997729073062
+      ]
+    },
+    "empty_unknown": {
+      "successes": 7,
+      "total": 71,
+      "share": 0.09859154929577464,
+      "interval": [
+        0.048582206325328975,
+        0.18980927648636933
+      ]
+    },
+    "confusion": {
+      "occupied / occupied": 24,
+      "occupied / empty": 1,
+      "occupied / unknown": 2,
+      "empty / occupied": 2,
+      "empty / empty": 62,
+      "empty / unknown": 7
+    },
+    "labels": 100,
+    "unclear": 2,
+    "passed": true
+  },
+  "B": {
+    "months": 12,
+    "model_error": 11.015684292592958,
+    "baseline_error": 12.5,
+    "difference_interval": [
+      -5.951415549875808,
+      2.818485559172188
+    ],
+    "passed": true,
+    "correlation_all": {
+      "correlation": 0.4632481167764766,
+      "interval": [
+        0.15888909501362974,
+        0.6872002181450836
+      ]
+    },
+    "correlation_test": {
+      "correlation": 0.3342326880133151,
+      "interval": [
+        -0.2965636287860813,
+        0.761979858812701
+      ]
+    },
+    "model_error_lowest": 12.304751775421488,
+    "correlation_lowest": {
+      "correlation": 0.23641253350813063,
+      "interval": [
+        -0.09988716177517751,
+        0.5242357946683167
+      ]
+    },
+    "model_error_highest": 10.622344732906784,
+    "correlation_highest": {
+      "correlation": 0.3114730817827701,
+      "interval": [
+        -0.019013983773925623,
+        0.5806005267022321
+      ]
+    },
+    "table": [
+      {
+        "month": "2025-01",
+        "truth": 110.0,
+        "prediction": 106.12838645621153,
+        "baseline": 93.0
+      },
+      {
+        "month": "2025-02",
+        "truth": 98.0,
+        "prediction": 105.51069241467098,
+        "baseline": 110.0
+      },
+      {
+        "month": "2025-03",
+        "truth": 93.0,
+        "prediction": 104.79372611645428,
+        "baseline": 98.0
+      },
+      {
+        "month": "2025-04",
+        "truth": 95.0,
+        "prediction": 104.91143700123612,
+        "baseline": 93.0
+      },
+      {
+        "month": "2025-05",
+        "truth": 107.0,
+        "prediction": 95.57882243095318,
+        "baseline": 95.0
+      },
+      {
+        "month": "2025-06",
+        "truth": 101.0,
+        "prediction": 105.84527668717212,
+        "baseline": 107.0
+      },
+      {
+        "month": "2025-07",
+        "truth": 115.0,
+        "prediction": 100.95635127256602,
+        "baseline": 101.0
+      },
+      {
+        "month": "2025-08",
+        "truth": 110.0,
+        "prediction": 105.29069179713599,
+        "baseline": 115.0
+      },
+      {
+        "month": "2025-09",
+        "truth": 95.0,
+        "prediction": 113.25047317614295,
+        "baseline": 110.0
+      },
+      {
+        "month": "2025-10",
+        "truth": 112.0,
+        "prediction": 116.44313274025014,
+        "baseline": 95.0
+      },
+      {
+        "month": "2025-11",
+        "truth": 88.0,
+        "prediction": 98.48442269214722,
+        "baseline": 112.0
+      },
+      {
+        "month": "2025-12",
+        "truth": 67.0,
+        "prediction": 97.90330263990842,
+        "baseline": 88.0
+      }
+    ],
+    "known_readings_2025": 797,
+    "unknown_readings_2025": 139
+  },
+  "C": {
+    "months": 12,
+    "model_error": 385.7458532358787,
+    "baseline_error": 312.3004416666666,
+    "difference_interval": [
+      -120.95151770622356,
+      280.06541781019956
+    ],
+    "passed": false,
+    "correlation_all": {
+      "correlation": -0.2526280993907071,
+      "interval": [
+        -0.5366298145276399,
+        0.08278421993894863
+      ]
+    },
+    "correlation_test": {
+      "correlation": 0.17195587012428762,
+      "interval": [
+        -0.4459647855239785,
+        0.6788698197212348
+      ]
+    },
+    "model_error_lowest": 440.1433753135986,
+    "correlation_lowest": {
+      "correlation": -0.252897672392193,
+      "interval": [
+        -0.536834826539066,
+        0.08249821544187344
+      ]
+    },
+    "model_error_highest": 372.2114564086571,
+    "correlation_highest": {
+      "correlation": -0.048463214118466706,
+      "interval": [
+        -0.37109589337889815,
+        0.284609720649862
+      ]
+    },
+    "table": [
+      {
+        "month": "2025-01",
+        "truth": 6073.6129,
+        "prediction": 6672.028869962043,
+        "baseline": 6146.0
+      },
+      {
+        "month": "2025-02",
+        "truth": 6547.8929,
+        "prediction": 6199.672419532875,
+        "baseline": 6073.6129
+      },
+      {
+        "month": "2025-03",
+        "truth": 5754.9032,
+        "prediction": 6273.840841778521,
+        "baseline": 6547.8929
+      },
+      {
+        "month": "2025-04",
+        "truth": 6166.7,
+        "prediction": 6209.312347092654,
+        "baseline": 5754.9032
+      },
+      {
+        "month": "2025-05",
+        "truth": 6191.8065,
+        "prediction": 6241.4454389585835,
+        "baseline": 6166.7
+      },
+      {
+        "month": "2025-06",
+        "truth": 6141.2,
+        "prediction": 6138.803162655414,
+        "baseline": 6191.8065
+      },
+      {
+        "month": "2025-07",
+        "truth": 5994.3871,
+        "prediction": 6149.544796222024,
+        "baseline": 6141.2
+      },
+      {
+        "month": "2025-08",
+        "truth": 6407.3871,
+        "prediction": 6425.246724431702,
+        "baseline": 5994.3871
+      },
+      {
+        "month": "2025-09",
+        "truth": 6460.4,
+        "prediction": 6368.58071547161,
+        "baseline": 6407.3871
+      },
+      {
+        "month": "2025-10",
+        "truth": 7098.5161,
+        "prediction": 6028.317788827417,
+        "baseline": 6460.4
+      },
+      {
+        "month": "2025-11",
+        "truth": 7378.2,
+        "prediction": 6262.331948671438,
+        "baseline": 7098.5161
+      },
+      {
+        "month": "2025-12",
+        "truth": 6988.3871,
+        "prediction": 6370.562044456229,
+        "baseline": 7378.2
+      }
+    ],
+    "known_readings_2025": 467,
+    "unknown_readings_2025": 82
+  },
+  "D": {
+    "months": 11,
+    "model_error": 4.764365636649716,
+    "baseline_error": 4.570000000000002,
+    "difference_interval": [
+      -0.22673913779585222,
+      0.6294250591999578
+    ],
+    "passed": false,
+    "table": [
+      {
+        "month": "2025-01",
+        "truth": 74.71,
+        "prediction": 73.32831999742474,
+        "baseline": 73.77
+      },
+      {
+        "month": "2025-02",
+        "truth": 70.92,
+        "prediction": 79.74091191276551,
+        "baseline": 78.01
+      },
+      {
+        "month": "2025-03",
+        "truth": 66.13,
+        "prediction": 72.16685833743358,
+        "baseline": 73.11
+      },
+      {
+        "month": "2025-04",
+        "truth": 62.37,
+        "prediction": 74.57181665738037,
+        "baseline": 74.69
+      },
+      {
+        "month": "2025-05",
+        "truth": 67.14,
+        "prediction": 65.71161714522586,
+        "baseline": 66.13
+      },
+      {
+        "month": "2025-06",
+        "truth": 71.95,
+        "prediction": 65.00705555908056,
+        "baseline": 65.72
+      },
+      {
+        "month": "2025-07",
+        "truth": 69.14,
+        "prediction": 68.56689646956767,
+        "baseline": 69.37
+      },
+      {
+        "month": "2025-08",
+        "truth": 64.92,
+        "prediction": 70.418883789019,
+        "baseline": 70.87
+      },
+      {
+        "month": "2025-09",
+        "truth": 67.09,
+        "prediction": 68.44700760727487,
+        "baseline": 68.61
+      },
+      {
+        "month": "2025-10",
+        "truth": 63.54,
+        "prediction": 70.4571307692804,
+        "baseline": 71.15
+      },
+      {
+        "month": "2025-11",
+        "truth": 64.42,
+        "prediction": 63.170697898708035,
+        "baseline": 64.03
+      }
+    ]
+  }
+}
