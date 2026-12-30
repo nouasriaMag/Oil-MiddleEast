@@ -29,7 +29,7 @@ images and tables. This repository stores only small example figures.
 
 ## How to run
 
-Run everything from the main folder.
+You need Python 3.12 or newer. Run everything from the main folder.
 
     python -m venv .venv
     source .venv/bin/activate
@@ -53,6 +53,31 @@ Run everything from the main folder.
    for one final test. The zones are in `config/yanbu.json`.
 3. Write down what each berth loads, with a source. If no source links a
    terminal to a jetty, the cargo is "unknown".
+
+## Brightness offset check
+
+Some images are marked as missing a brightness correction, which would make every
+band about 1000 too bright. The table shows how much brighter the open sea is in
+each marked image than in the four nearest normal images (negative means darker).
+
+| Area | Date | Cloud share | Red | Green | Blue | Near infrared | Needs correction |
+|---|---|---|---|---|---|---|---|
+| yanbu | 2025-01-23 | 0.011 | 15 | 3 | -20 | 8 | no |
+| yanbu | 2025-02-02 | 0.002 | 48 | 49 | 42 | 40 | no |
+| yanbu | 2025-02-17 | 0.005 | 61 | 123 | 200 | 18 | no |
+| yanbu | 2025-02-22 | 0.081 | 86 | 120 | 148 | 54 | no |
+| yanbu | 2025-02-27 | 0.751 | 0 | 0 | 0 | -36 | no |
+| yanbu | 2025-03-04 | 0.000 | 124 | 152 | 217 | 75 | no |
+| yanbu | 2025-03-09 | 0.001 | 135 | 190 | 311 | 75 | no |
+| muajjiz | 2025-01-23 | 0.005 | 0 | -10 | -72 | -2 | no |
+| muajjiz | 2025-02-02 | 0.008 | 36 | 38 | 10 | 34 | no |
+| muajjiz | 2025-02-17 | 0.012 | -48 | 92 | 190 | -118 | no |
+| muajjiz | 2025-02-22 | 0.007 | 4 | 114 | 150 | -53 | no |
+| muajjiz | 2025-02-27 | 0.151 | -102 | -24 | 0 | -146 | no |
+| muajjiz | 2025-03-04 | 0.003 | 39 | 140 | 219 | -19 | no |
+| muajjiz | 2025-03-09 | 0.004 | -19 | 119 | 273 | -88 | no |
+
+No image needs correcting, because the largest difference is 311, far below 1000.
 
 ## Known limitations
 
