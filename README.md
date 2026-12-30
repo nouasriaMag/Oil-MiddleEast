@@ -8,6 +8,11 @@ are at the berths and compares with provided official figures
 But counting them did not predict crude exports or the Brent price better than very
 simple guesses.
 
+## Background
+
+I was already interested in tracking oil ports from space. While planning this
+project, I also studied an existing student project about berths in Rotterdam.
+None of its code or data is used here.
 ## Results
 
 All tests ran once on 2025. The pass marks were written before that, in
