@@ -1,7 +1,8 @@
 # Ship detector plan
 
-**Status: approved. The detector must not run on real images until the author has
-checked the picture of the empty berths.**
+**Status: approved and built. The author checked the picture of the 15 empty
+berths and found no ships. The author labelled 200 images, and the
+settings are frozen.**
 
 The detector looks at one berth on one date and answers `occupied`, `empty` or
 `unknown`. It compares the berth with how that same berth looks when it is empty.
@@ -35,8 +36,8 @@ The detector looks at one berth on one date and answers `occupied`, `empty` or
 5. Measure the length and width of the patch along the berth. This says whether
    it has the size of a ship.
 6. Decide whether the berth can be seen. It can if at least 95% of the zone is
-   visible. It also can if the patch has the size of a ship and less than 10% of
-   the water around the berth is cloudy.
+   visible. It also can if the patch has the size of a ship and the share of cloudy
+   water around the berth is below the cloud limit.
 7. Answer `unknown` if the berth cannot be seen, `occupied` if it can and there is
    a ship-sized patch, and `empty` if it can and there is none.
 
@@ -52,7 +53,10 @@ to tune more. Both are frozen before 2025.
 | Tuned setting | Start | Values to compare |
 |---|---|---|
 | Cloud limit around the berth | 10% | 10, 20, 30 and 50% |
-| Change limit | 5 times the noise | To be listed in the test plan |
+| Change limit | 5 times the noise | 3, 4, 5, 6 and 7 times the noise |
+
+The tuning rule in `docs/test_plan.md` chose a cloud limit of 20% and a change limit
+of 6. All results are in `data/tuning.csv`.
 
 | Fixed setting | Value | Reason |
 |---|---|---|
@@ -77,8 +81,8 @@ along the berth.
 count. Most glare streaks also have the wrong size.
 
 **Bright ships labelled as cloud.** The cloud mask is ignored for a patch that has
-the size of a ship, if less than 10% of the surrounding water is cloudy. This is
-an exception to the 95% rule. Without it, ships would become unknown more often
+the size of a ship, if the surrounding water is clearer than the cloud limit. This
+is an exception to the 95% rule. Without it, ships would become unknown more often
 than empty berths, and activity would look too low.
 
 The author checked 16 such cases by eye. At a 50% limit all 16 would be called

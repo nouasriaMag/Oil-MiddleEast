@@ -2,6 +2,7 @@
   "north_inner_1": {
     "area": "yanbu",
     "corners": [[153.6, 154.2], [183.6, 170.1], [178.4, 179.8], [148.4, 163.9]],
+    "shortest_ship_m": 120,
     "status": "confirmed",
     "cargo": "unknown",
     "cargo_source": null,
@@ -10,6 +11,7 @@
   "north_inner_2": {
     "area": "yanbu",
     "corners": [[188.6, 172.7], [218.6, 188.6], [213.4, 198.3], [183.4, 182.4]],
+    "shortest_ship_m": 120,
     "status": "confirmed",
     "cargo": "unknown",
     "cargo_source": null,
@@ -18,6 +20,7 @@
   "north_outer_1": {
     "area": "yanbu",
     "corners": [[123.5, 181.0], [156.8, 199.4], [151.5, 209.0], [118.2, 190.6]],
+    "shortest_ship_m": 120,
     "status": "confirmed",
     "cargo": "crude",
     "cargo_source": "https://www.aramco.com/-/media/downloads/working-with-us/ports-and-terminals-july-2025/10--yanbu-industrial-port-compressed.pdf section 1.3",
@@ -26,6 +29,7 @@
   "north_outer_2": {
     "area": "yanbu",
     "corners": [[164.9, 204.1], [199.9, 223.4], [194.1, 233.9], [159.1, 214.6]],
+    "shortest_ship_m": 120,
     "status": "confirmed",
     "cargo": "crude",
     "cargo_source": "https://www.aramco.com/-/media/downloads/working-with-us/ports-and-terminals-july-2025/10--yanbu-industrial-port-compressed.pdf section 1.3",
@@ -34,6 +38,7 @@
   "north_outer_3": {
     "area": "yanbu",
     "corners": [[206.4, 227.1], [241.4, 246.4], [235.6, 256.9], [200.6, 237.6]],
+    "shortest_ship_m": 120,
     "status": "unconfirmed",
     "cargo": "crude",
     "cargo_source": "https://www.aramco.com/-/media/downloads/working-with-us/ports-and-terminals-july-2025/10--yanbu-industrial-port-compressed.pdf section 1.3",
@@ -42,6 +47,7 @@
   "north_outer_4": {
     "area": "yanbu",
     "corners": [[248.4, 250.6], [283.4, 269.9], [277.6, 280.4], [242.6, 261.1]],
+    "shortest_ship_m": 120,
     "status": "confirmed",
     "cargo": "crude",
     "cargo_source": "https://www.aramco.com/-/media/downloads/working-with-us/ports-and-terminals-july-2025/10--yanbu-industrial-port-compressed.pdf section 1.3",
@@ -50,6 +56,7 @@
   "middle_1": {
     "area": "yanbu",
     "corners": [[388.4, 310.1], [418.2, 321.6], [414.6, 330.9], [384.8, 319.4]],
+    "shortest_ship_m": 120,
     "status": "confirmed",
     "cargo": "unknown",
     "cargo_source": null,
@@ -58,6 +65,7 @@
   "middle_2": {
     "area": "yanbu",
     "corners": [[431.4, 325.6], [461.2, 337.1], [457.6, 346.4], [427.8, 334.9]],
+    "shortest_ship_m": 120,
     "status": "confirmed",
     "cargo": "unknown",
     "cargo_source": null,
@@ -66,6 +74,7 @@
   "south_outer_1": {
     "area": "yanbu",
     "corners": [[707.9, 482.6], [734.7, 490.8], [732.1, 499.4], [705.3, 491.2]],
+    "shortest_ship_m": 120,
     "status": "confirmed",
     "cargo": "products",
     "cargo_source": "https://www.aramco.com/-/media/downloads/working-with-us/ports-and-terminals-july-2025/10--yanbu-industrial-port-compressed.pdf section 1.4; https://www.aramco.com/-/media/downloads/working-with-us/ports-and-terminals-july-2025/12--annex-1-universal-berth-parameters-compressed.pdf page 7",
@@ -74,6 +83,7 @@
   "south_outer_2": {
     "area": "yanbu",
     "corners": [[740.4, 493.5], [766.7, 503.1], [763.6, 511.5], [737.3, 501.9]],
+    "shortest_ship_m": 120,
     "status": "confirmed",
     "cargo": "products",
     "cargo_source": "https://www.aramco.com/-/media/downloads/working-with-us/ports-and-terminals-july-2025/10--yanbu-industrial-port-compressed.pdf section 1.4; https://www.aramco.com/-/media/downloads/working-with-us/ports-and-terminals-july-2025/12--annex-1-universal-berth-parameters-compressed.pdf page 7",
@@ -82,6 +92,7 @@
   "south_inner_1": {
     "area": "yanbu",
     "corners": [[739.0, 461.0], [763.6, 469.5], [761.0, 477.0], [736.4, 468.5]],
+    "shortest_ship_m": 75,
     "status": "confirmed",
     "cargo": "products",
     "cargo_source": "https://www.aramco.com/-/media/downloads/working-with-us/ports-and-terminals-july-2025/10--yanbu-industrial-port-compressed.pdf section 1.4; https://www.aramco.com/-/media/downloads/working-with-us/ports-and-terminals-july-2025/12--annex-1-universal-berth-parameters-compressed.pdf page 7",
@@ -90,6 +101,7 @@
   "south_inner_2": {
     "area": "yanbu",
     "corners": [[782.8, 475.8], [805.5, 483.6], [803.2, 490.2], [780.5, 482.4]],
+    "shortest_ship_m": 75,
     "status": "confirmed",
     "cargo": "products",
     "cargo_source": "https://www.aramco.com/-/media/downloads/working-with-us/ports-and-terminals-july-2025/10--yanbu-industrial-port-compressed.pdf section 1.4; https://www.aramco.com/-/media/downloads/working-with-us/ports-and-terminals-july-2025/12--annex-1-universal-berth-parameters-compressed.pdf page 7",
@@ -98,6 +110,7 @@
   "muajjiz_1": {
     "area": "muajjiz",
     "corners": [[133.1, 159.1], [161.4, 187.4], [152.9, 195.9], [124.6, 167.6]],
+    "shortest_ship_m": 120,
     "status": "confirmed",
     "cargo": "crude",
     "cargo_source": "https://www.aramco.com/-/media/downloads/working-with-us/ports-and-terminals-july-2025/10--yanbu-industrial-port-compressed.pdf sections 1.5 and 8.1.1; https://www.openstreetmap.org/way/1317472731",
@@ -106,6 +119,7 @@
   "muajjiz_2": {
     "area": "muajjiz",
     "corners": [[168.1, 193.6], [196.4, 221.9], [187.9, 230.4], [159.6, 202.1]],
+    "shortest_ship_m": 120,
     "status": "confirmed",
     "cargo": "crude",
     "cargo_source": "https://www.aramco.com/-/media/downloads/working-with-us/ports-and-terminals-july-2025/10--yanbu-industrial-port-compressed.pdf sections 1.5 and 8.1.1; https://www.openstreetmap.org/way/1317472731",
@@ -114,6 +128,7 @@
   "muajjiz_3": {
     "area": "muajjiz",
     "corners": [[202.1, 227.6], [230.4, 255.9], [221.9, 264.4], [193.6, 236.1]],
+    "shortest_ship_m": 120,
     "status": "confirmed",
     "cargo": "crude",
     "cargo_source": "https://www.aramco.com/-/media/downloads/working-with-us/ports-and-terminals-july-2025/10--yanbu-industrial-port-compressed.pdf sections 1.5 and 8.1.1; https://www.openstreetmap.org/way/1317472731",
