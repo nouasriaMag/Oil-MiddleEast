@@ -1,4 +1,4 @@
-"""Download Sentinel-2 crops of the port of Arzew: python get_images.py 2023 2024"""
+"""Download Sentinel-2 crops of the port of Arzew: python arzew/get_images.py 2023 2024"""
 import json
 import os
 import sys
