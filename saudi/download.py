@@ -10,9 +10,9 @@ import rasterio
 from saudi.dates import check_date
 from saudi.images import PORTS, find_images, read_crop
 
-BANDS = ["red", "green", "blue", "nir", "scl"]  # scl labels each pixel: cloud, water...
-CLOUD_CLASSES = [3, 8, 9, 10]  # shadow, medium cloud, high cloud, thin cirrus
-MAX_HIDDEN = 0.95  # skip only hopeless crops, because each berth is checked later
+BANDS = ["red", "green", "blue", "nir", "scl"]
+CLOUD_CLASSES = [3, 8, 9, 10] 
+MAX_HIDDEN = 0.95
 
 
 def missing_percent(image):
