@@ -1,4 +1,4 @@
-"""Show one image and read pixel coordinates: python view.py 2024-07-25"""
+"""Show one image and read pixel coordinates: python arzew/view.py 2024-07-25"""
 import json
 import sys
 from pathlib import Path
