@@ -1,7 +1,7 @@
 # Ship detector plan
 
-**Status: approved. The detector must not run on real images until the author has
-checked the picture of the empty berths.**
+**Status: approved and built. The author checked the picture of the 15 empty
+berths and found no ships. Next: the author labels 200 images.**
 
 The detector looks at one berth on one date and answers `occupied`, `empty` or
 `unknown`. It compares the berth with how that same berth looks when it is empty.
