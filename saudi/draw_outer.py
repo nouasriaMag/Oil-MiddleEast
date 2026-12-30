@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from saudi.draw_zones import OUT, ZONES, load
+from saudi.draw_zones import BERTHS as ZONES, OUT, read_colors as load
 
 SHIPS = {  # found by eye in the 2023 and 2024 images
     "north_outer_1": ["2023-01-24", "2023-09-11", "2024-06-17",
