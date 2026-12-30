@@ -9,9 +9,10 @@ WATER = {"yanbu": (slice(600, 725), slice(0, 300)),  # open sea: rows, columns
 
 
 def water_level(area, date):
+    """Darkest 1% of the open sea. A median would be fooled by clouds."""
     with rasterio.open(f"data/images/{area}/{date}.tif") as src:
         pixels = src.read([1, 2, 3, 4]).astype(float)
-    return np.median(pixels[:, *WATER[area]], axis=(1, 2))
+    return np.percentile(pixels[:, *WATER[area]], 1, axis=(1, 2))
 
 
 def needs_correction(difference):
