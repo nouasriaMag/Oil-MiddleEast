@@ -29,9 +29,9 @@ The full report is in `reports/report.html`, and all numbers are in
 `reports/results.json`.
 
 ![Berth activity and 2025 predictions](reports/1_activity_test_B.png)
-![Berth activity and 2025 predictions](reports/final_2_activity_C.png)
-![Berth activity and 2025 predictions](reports/final_2_tanker_calls_2025.png)
-![Berth activity and 2025 predictions](reports/final_4_crude_exports_2025.png)
+![Berth activity and 2025 predictions](reports/2_activity_C.png)
+![Berth activity and 2025 predictions](reports/3_tanker_calls_2025.png)
+![Berth activity and 2025 predictions](reports/4_crude_exports_2025.png)
 
 ## Scope
 
