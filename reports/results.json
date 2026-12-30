@@ -370,5 +370,9 @@
         "baseline": 64.03
       }
     ]
+  },
+  "extra_check_not_in_plan": {
+    "constant_average_error_B": 11.125,
+    "constant_average_error_C": 379.84779166666664
   }
 }
