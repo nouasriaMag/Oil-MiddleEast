@@ -14,6 +14,8 @@ BANDS = ["red", "green", "blue", "nir", "scl"]
 CLOUD_CLASSES = [3, 8, 9, 10] 
 MAX_HIDDEN = 0.95
 EMPTY_BAND = 0.99
+EXCLUDED_DATES = ["2024-02-08"]  # over-corrected: the sea has the lowest value everywhere
+
 
 def missing_percent(image):
     return image.properties["s2:nodata_pixel_percentage"]
@@ -86,6 +88,8 @@ def process_image(port, day, image):
         status, cloud_share, missing_share = download_crop(image, PORTS[port]["bbox"], path)
     except Exception as error:
         status, cloud_share, missing_share = f"failed: {error}", None, None
+    if day in EXCLUDED_DATES:
+        status = "excluded"
     return {
         "date": day,
         "item": image.id,

@@ -48,7 +48,9 @@ You need Python 3.12 or newer. Run everything from the main folder.
 ## Method so far
 
 1. Read only the small area around each port. Skip an image only if more than
-   95% of that area is cloudy or missing.
+   95% of that area is cloudy or missing. The image of 2024-02-08 is excluded
+   because it was over-corrected: almost all of its open water has the lowest
+   possible value.
 2. Draw a zone around each berth, using 2023 and 2024 images only. 2025 is kept
    for one final test. The zones are in `config/yanbu.json`.
 3. Write down what each berth loads, with a source. If no source links a
