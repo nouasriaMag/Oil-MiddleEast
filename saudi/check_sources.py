@@ -39,7 +39,7 @@ def check_images():
 
 
 def check_portwatch():
-    table = sources.portwatch(images.PORTS["yanbu"]["portwatch_id"])
+    table = sources.get_tanker_calls(images.PORTS["yanbu"]["portwatch_id"])
     table.to_csv(RAW / "portwatch_yanbu.csv", index=False)
     days = [pd.Period(m).days_in_month for m in table["month"]]
     calls = table["tanker_calls"]
@@ -51,7 +51,7 @@ def check_portwatch():
 
 def check_jodi():
     with ThreadPoolExecutor(3) as pool:
-        table = pd.concat(pool.map(sources.jodi_year, [2023, 2024, 2025]), ignore_index=True)
+        table = pd.concat(pool.map(sources.get_crude_exports, [2023, 2024, 2025]), ignore_index=True)
     table.to_csv(RAW / "jodi_saudi.csv", index=False)
     exports = table["exports_kbd"]
     codes = table["assessment_code"].value_counts().to_dict()
@@ -61,7 +61,7 @@ def check_jodi():
 
 
 def check_brent():
-    table = sources.brent()
+    table = sources.get_brent_prices()
     table.to_csv(RAW / "brent.csv", index=False)
     table["month"] = table["date"].str[:7]
     price = table["brent_usd"]
