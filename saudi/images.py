@@ -14,7 +14,8 @@ from saudi.dates import END, START
 EARTH_SEARCH = "https://earth-search.aws.element84.com/v1"
 PORTS = json.loads(Path("config/ports.json").read_text())
 os.environ.update(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR",
-                  GDAL_HTTP_TIMEOUT="60", GDAL_HTTP_MAX_RETRY="3")
+                  GDAL_INGESTED_BYTES_AT_OPEN="32768",
+                  GDAL_HTTP_MERGE_CONSECUTIVE_RANGES="YES", GDAL_HTTP_TIMEOUT="60", GDAL_HTTP_MAX_RETRY="3")
 
 
 def search(port):

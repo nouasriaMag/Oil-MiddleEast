@@ -3,5 +3,10 @@
     "bbox": [38.21, 23.895, 38.315, 23.96],
     "tile": "MGRS-37QDG",
     "portwatch_id": "port570"
+  },
+  "muajjiz": {
+    "bbox": [38.385, 23.785, 38.43, 23.825],
+    "tile": "MGRS-37QDG",
+    "portwatch_id": null
   }
 }

@@ -64,7 +64,7 @@ def download(port, day, item):
 def main(port):
     (Path("data/images") / port).mkdir(parents=True, exist_ok=True)
     images = one_per_date(search(port))
-    with ThreadPoolExecutor(12) as pool:
+    with ThreadPoolExecutor(24) as pool:
         rows = list(pool.map(lambda pair: download(port, *pair), images.items()))
     log = pd.DataFrame(rows)
     log.to_csv(f"data/images_{port}.csv", index=False)
