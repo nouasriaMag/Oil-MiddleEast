@@ -8,7 +8,10 @@ from saudi.empty_look import learn_empty_look
 
 WATER = 6
 HIGH_CLOUD = 9
-BERTH = {"corners": [[100, 100], [140, 100], [140, 112], [100, 112]], "shortest_ship_m": 120}
+BERTH = {
+    "corners": [[99.5, 99.5], [139.5, 99.5], [139.5, 111.5], [99.5, 111.5]],
+    "shortest_ship_m": 120,
+}
 
 # Rows and columns inside the small image. The zone is rows 18-29, columns 18-57.
 SHIP = (slice(20, 26), slice(25, 50))  # 250 m long and 60 m wide
