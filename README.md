@@ -1,8 +1,8 @@
 # Saudi crude exports from satellite images
 
 This student project asks one question: can free satellite images show how much
-crude oil Saudi Arabia exports each month? It counts how often tankers are
-at the berths and compares that with official figures.
+crude oil Saudi Arabia exports each month? It counts how often tankers are at the
+berths and compares that with official figures.
 
 **Answer: not with this method.** The detector finds ships at the Yanbu berths well.
 But counting them did not predict crude exports or the Brent price better than very
@@ -34,7 +34,8 @@ The full report is in `reports/report.html`, and all numbers are in
 
 - Port: Yanbu only, including the Al Muajjiz terminal to its south.
 - Period: 2023-01-01 to 2025-12-31. The code rejects any other date.
-- The output is monthly totals only. The project does not track ships live,
+- Results are monthly. The answers for single berths and past dates are also stored in
+  `data/`, so that the results can be checked. The project does not track ships live,
   identify them or show where they are now.
 
 ## Data
