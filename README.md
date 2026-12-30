@@ -5,7 +5,8 @@ crude oil Saudi Arabia exports each month? The plan is to count how often tanker
 are at the berths and compare that with official figures.
 
 **Status: in progress.** Data collection and berth zones are done for Yanbu.
-There is no ship detector yet, so there are no export estimates or results.
+A ship detector is written, but it has not been run on real images yet, so there
+are no export estimates or results.
 
 ## Scope
 
@@ -43,6 +44,7 @@ You need Python 3.12 or newer. Run everything from the main folder.
 | `python -m saudi.check_offset` | Checks images with a suspicious brightness flag |
 | `python -m saudi.draw_zones` | Draws the berth zones on six images |
 | `python -m saudi.draw_outer` | Draws the rarely used outer berths |
+| `python -m saudi.empty_look` | Learns and draws how each berth looks when empty |
 | `python -m unittest` | Runs the tests |
 
 ## Method so far
