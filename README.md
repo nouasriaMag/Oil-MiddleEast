@@ -11,7 +11,9 @@ guesses.
 ## Background
 
 I was already interested in tracking oil ports from space. While planning this
-project, I also studied an existing student project about berths in Rotterdam.
+project, I also studied an existing project about berths in Rotterdam and in 
+Nordic countries. I chose the Middle East since it has more daylight than 
+Northern Europe on average.
 None of its code or data is used here.
 ## Results
 
