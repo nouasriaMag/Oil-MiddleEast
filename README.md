@@ -1,12 +1,12 @@
-# Saudi crude exports from satellite images
+# Can satellite images predict the oil market?
 
-This project of mine asks one simple question: can free satellite images show
-how much crude oil Saudi Arabia exports each month? It counts how often tankers
-are at the berths and compares with provided official figures
+This project tests a chain of ideas using free satellite images of Yanbu, a
+Saudi oil port: count the tankers at its berths, use that to estimate Saudi
+crude exports, then see whether it helps predict the Brent oil price.
 
-**Answer: not with this method.** The detector finds ships at the Yanbu berths well.
-But counting them did not predict crude exports or the Brent price better than very
-simple guesses.
+**Answer: not with this method.** The detector finds ships well. But counting
+them did not predict crude exports or the Brent price better than very simple
+guesses.
 
 ## Background
 
