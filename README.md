@@ -147,7 +147,7 @@ I set the question, the scope and the rules. I wrote and reviewed some of the co
 checked the berth zones and the empty berths, approved the detector plan, and labelled
 the 200 images by hand.
 
-Claude Code wrote most of the code and the report. It also proposed the berth zones and
+Claude Code wrote most of the code. It also proposed some of the berth zones and
 the detector design, searched for sources, and wrote the first draft of this README,
 which I then edited in my own words.
 
