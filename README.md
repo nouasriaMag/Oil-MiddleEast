@@ -33,10 +33,11 @@ differences is certain.
 The full report is in `reports/report.html`, and all numbers are in
 `reports/results.json`.
 
-![Berth activity and 2025 predictions](reports/1_activity_test_B.png)
-![Berth activity and 2025 predictions](reports/2_activity_test_C.png)
-![Berth activity and 2025 predictions](reports/3_tanker_calls_2025.png)
-![Berth activity and 2025 predictions](reports/4_crude_exports_2025.png)
+![Share of readings with a ship at 12 Yanbu berths, 2023-2025](reports/1_activity_test_B.png)
+![Share of readings with a ship at 7 crude berths, 2023-2025](reports/2_activity_test_C.png)
+![Tanker calls at Yanbu in 2025, official and predicted](reports/3_tanker_calls_2025.png)
+![Saudi crude exports in 2025, official and predicted](reports/4_crude_exports_2025.png)
+![Brent oil price in 2025, real and predicted](reports/5_brent_price_2025.png)
 
 ## Scope
 
